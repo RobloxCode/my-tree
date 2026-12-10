@@ -1,5 +1,5 @@
-#ifndef TREE_H
-#define TREE_H
+#ifndef MY_TREE_H
+#define MY_TREE_H
 
 #include <stdbool.h>
 #include <stddef.h>
