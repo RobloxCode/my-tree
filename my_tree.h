@@ -6,6 +6,10 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+/* TODO: add better documentation like the one
+ * from the my-vector implementation
+ * */
+
 /*
  * Tree insertion results.
  */
@@ -60,13 +64,15 @@ typedef enum {
     } TreeName;                                                                \
                                                                                \
     /* Initialize an empty tree */                                             \
-    static inline void TreeName##_init(TreeName *tree) {                       \
+    static inline void TreeName##_init(TreeName *tree)                         \
+    {                                                                          \
         tree->root = NULL;                                                     \
         tree->len = 0;                                                         \
     }                                                                          \
                                                                                \
     /* Allocate and initialize a node */                                       \
-    static inline NodeName *TreeName##_create_node(T value) {                  \
+    static inline NodeName *TreeName##_create_node(T value)                    \
+    {                                                                          \
         NodeName *node = malloc(sizeof(*node));                                \
                                                                                \
         if (node == NULL) {                                                    \
@@ -82,7 +88,8 @@ typedef enum {
                                                                                \
     /* Insert a value into the tree */                                         \
     static inline TreeInsertResult TreeName##_insert(                          \
-        TreeName *tree, T value, int (*compare)(const T *, const T *)) {       \
+        TreeName *tree, T value, int (*compare)(const T *, const T *))         \
+    {                                                                          \
         NodeName **link = &tree->root;                                         \
                                                                                \
         while (*link != NULL) {                                                \
@@ -113,7 +120,8 @@ typedef enum {
                                                                                \
     /* Find a value and return a pointer to it */                              \
     static inline T *TreeName##_find(TreeName *tree, T value,                  \
-                                     int (*compare)(const T *, const T *)) {   \
+                                     int (*compare)(const T *, const T *))     \
+    {                                                                          \
         NodeName *node = tree->root;                                           \
                                                                                \
         while (node != NULL) {                                                 \
@@ -135,7 +143,8 @@ typedef enum {
                                                                                \
     /* Inorder traversal: left, root, right */                                 \
     static inline void TreeName##_print_inorder_node(                          \
-        const NodeName *node, void (*print_value)(const T *), bool *first) {   \
+        const NodeName *node, void (*print_value)(const T *), bool *first)     \
+    {                                                                          \
         if (node == NULL) {                                                    \
             return;                                                            \
         }                                                                      \
@@ -153,7 +162,8 @@ typedef enum {
     }                                                                          \
                                                                                \
     static inline void TreeName##_print_inorder(                               \
-        const TreeName *tree, void (*print_value)(const T *)) {                \
+        const TreeName *tree, void (*print_value)(const T *))                  \
+    {                                                                          \
         bool first = true;                                                     \
                                                                                \
         TreeName##_print_inorder_node(tree->root, print_value, &first);        \
@@ -163,7 +173,8 @@ typedef enum {
                                                                                \
     /* Preorder traversal: root, left, right */                                \
     static inline void TreeName##_print_preorder_node(                         \
-        const NodeName *node, void (*print_value)(const T *), bool *first) {   \
+        const NodeName *node, void (*print_value)(const T *), bool *first)     \
+    {                                                                          \
         if (node == NULL) {                                                    \
             return;                                                            \
         }                                                                      \
@@ -181,7 +192,8 @@ typedef enum {
     }                                                                          \
                                                                                \
     static inline void TreeName##_print_preorder(                              \
-        const TreeName *tree, void (*print_value)(const T *)) {                \
+        const TreeName *tree, void (*print_value)(const T *))                  \
+    {                                                                          \
         bool first = true;                                                     \
                                                                                \
         TreeName##_print_preorder_node(tree->root, print_value, &first);       \
@@ -191,7 +203,8 @@ typedef enum {
                                                                                \
     /* Postorder traversal: left, right, root */                               \
     static inline void TreeName##_print_postorder_node(                        \
-        const NodeName *node, void (*print_value)(const T *), bool *first) {   \
+        const NodeName *node, void (*print_value)(const T *), bool *first)     \
+    {                                                                          \
         if (node == NULL) {                                                    \
             return;                                                            \
         }                                                                      \
@@ -209,7 +222,8 @@ typedef enum {
     }                                                                          \
                                                                                \
     static inline void TreeName##_print_postorder(                             \
-        const TreeName *tree, void (*print_value)(const T *)) {                \
+        const TreeName *tree, void (*print_value)(const T *))                  \
+    {                                                                          \
         bool first = true;                                                     \
                                                                                \
         TreeName##_print_postorder_node(tree->root, print_value, &first);      \
@@ -218,7 +232,8 @@ typedef enum {
     }                                                                          \
                                                                                \
     /* Recursively free every node */                                          \
-    static inline void TreeName##_destroy_nodes(NodeName *node) {              \
+    static inline void TreeName##_destroy_nodes(NodeName *node)                \
+    {                                                                          \
         if (node == NULL) {                                                    \
             return;                                                            \
         }                                                                      \
@@ -230,7 +245,8 @@ typedef enum {
     }                                                                          \
                                                                                \
     /* Free the tree and reset it */                                           \
-    static inline void TreeName##_deinit(TreeName *tree) {                     \
+    static inline void TreeName##_deinit(TreeName *tree)                       \
+    {                                                                          \
         TreeName##_destroy_nodes(tree->root);                                  \
         TreeName##_init(tree);                                                 \
     }
