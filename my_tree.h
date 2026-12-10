@@ -8,6 +8,12 @@
 
 /* TODO: add better documentation like the one
  * from the my-vector implementation
+ *
+ * TODO: also add the print function and
+ * make the user implement some sorta print-like
+ * function, the print furnciton would just be a
+ * wrapper around the user implemented function
+ *
  * */
 
 /*
